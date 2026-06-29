@@ -1,0 +1,19 @@
+kind: python_service
+id: common.connectors.slack.listChannels
+name: Slack — List channels
+description: List conversations (channels) the bot can see.
+script: connectors/slack/operations/listChannels/listChannels.py
+input:
+  slack_alias: { type: string, required: true, description: Slack connector instance alias. }
+  limit: { type: integer, required: false, default: 100, description: Max channels to return. }
+  types: { type: string, required: false, default: "public_channel", description: Comma list (public_channel,private_channel). }
+output:
+  status_code: { type: integer }
+  ok: { type: boolean }
+  body: { type: any, description: Response with a channels array. }
+ui:
+  mode: form
+  operation: listChannels
+  fields:
+    - { name: limit, label: Limit, type: number, default: 100 }
+    - { name: types, label: Types, type: text }

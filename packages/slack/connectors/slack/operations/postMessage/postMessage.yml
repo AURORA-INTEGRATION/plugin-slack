@@ -1,0 +1,21 @@
+kind: python_service
+id: common.connectors.slack.postMessage
+name: Slack — Post message
+description: Post a message to a channel (chat.postMessage).
+script: connectors/slack/operations/postMessage/postMessage.py
+input:
+  slack_alias: { type: string, required: true, description: Slack connector instance alias. }
+  channel: { type: string, required: true, description: Channel id or name (e.g. #general or C0123). }
+  text: { type: string, required: true, description: Message text. }
+  blocks: { type: any, required: false, description: Optional Block Kit blocks array. }
+output:
+  status_code: { type: integer }
+  ok: { type: boolean }
+  body: { type: any, description: Slack API response (ts, channel...). }
+ui:
+  mode: form
+  operation: postMessage
+  fields:
+    - { name: channel, label: Channel, type: text, required: true }
+    - { name: text, label: Text, type: code }
+    - { name: blocks, label: Blocks (JSON), type: code, language: json }

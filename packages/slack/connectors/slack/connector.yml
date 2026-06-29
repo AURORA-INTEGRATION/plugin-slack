@@ -1,0 +1,23 @@
+kind: connector
+id: common.connectors.slack
+type: slack
+name: Slack
+description: Slack messaging — post messages, list channels via the Slack Web API (Bot token).
+icon: MessageSquare
+fields:
+  bot_token:
+    type: string
+    required: true
+    secret: true
+    description: Slack Bot User OAuth Token (xoxb-...).
+    placeholder: "xoxb-..."
+
+# ── Studio metadata (ignored by the engine validator) ──
+client: connectors/slack/client.py
+operations:
+  - common.connectors.slack.postMessage
+  - common.connectors.slack.listChannels
+ui:
+  color: "#4a154b"
+  group: Communication
+  menu: Slack
